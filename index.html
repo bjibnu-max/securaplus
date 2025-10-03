@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Securaplus Safety Private Limited</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+<style>
+:root{
+  --primary:#085ac6;
+  --accent:#ffb300;
+  --dark:#1d1d1d;
+  --light:#f7f7f7;
+  --white:#fff;
+  --font:'Segoe UI',Tahoma,sans-serif;
+}
+html,body{
+  margin:0;
+  padding:0;
+  font-family:var(--font);
+  background:var(--light);
+  color:var(--dark);
+  scroll-behavior:smooth;
+}
+
+/* ===== Header ===== */
+header{
+  position:fixed;top:0;left:0;width:100%;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(6px);
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+  z-index:1000;
+  height:70px;
+}
+.container{width:90%;max-width:1200px;margin:auto;}
+.navbar{display:flex;justify-content:space-between;align-items:center;height:70px;}
+.brand{display:flex;align-items:center;gap:.75rem;}
+.brand img{height:42px;}
+.brand span{font-weight:700;font-size:1.1rem;color:var(--primary);}
+.nav-links{display:flex;gap:1.5rem;}
+.nav-links a{font-weight:600;padding:.25rem .5rem;border-radius:4px;transition:.3s;color:#555;}
+.nav-links a:hover,.nav-links a.active{background:var(--accent);color:var(--primary);}
+
+/* ===== Hero Slider ===== */
+.hero-swiper{
+  position:relative;
+  width:100%;
+  height:100vh;
+  margin-top:-70px;       /* remove gap under header */
+  z-index:0;
+}
+.swiper{width:100%;height:100%;}
+.swiper-slide img{width:100%;height:100%;object-fit:cover;}
+
+/* ---- Caption: top-right, lowered by ~2cm ---- */
+.slide-caption{
+  position:absolute;
+  top:60px;          /* lowered (was 20px) ~2 cm from top */
+  right:30px;
+  text-align:right;
+  color:#fff;
+  z-index:2;
+  max-width:40%;
+}
+.slide-caption h1{font-size:2.2rem;margin:0 0 .6rem;}
+.slide-caption p{font-size:1rem;margin:0 0 1rem;}
+.slide-caption .btn{
+  display:inline-block;padding:.6rem 1.4rem;
+  background:var(--primary);color:#fff;
+  border-radius:40px;font-weight:600;transition:.3s;
+}
+.slide-caption .btn:hover{background:var(--accent);color:var(--dark);}
+.swiper-pagination-bullet{background:rgba(255,255,255,.6);}
+.swiper-pagination-bullet-active{background:var(--accent);}
+
+/* ===== Sections ===== */
+section{padding:6rem 0 4.5rem;}
+.section-title{text-align:center;margin-bottom:2.5rem;}
+.section-title h2{font-size:2rem;color:var(--primary);}
+.section-title .underline{width:60px;height:4px;background:var(--accent);margin:.5rem auto;border-radius:2px;}
+
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.about-wrap img{width:100%;border-radius:12px;}
+
+.products-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;}
+.product-card{background:var(--white);border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.08);padding:1.5rem;transition:.3s;display:flex;flex-direction:column;}
+.product-card:hover{transform:translateY(-4px);}
+.product-card h3{color:var(--primary);margin:.5rem 0;}
+.product-card p{flex:1;font-size:.95rem;margin-bottom:1rem;}
+
+.contact-flex{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+.contact-info strong{display:block;margin-top:1rem;color:var(--primary);}
+form input,form textarea{width:100%;padding:.6rem;border:1px solid #ccc;border-radius:6px;margin-bottom:1rem;font-size:1rem;}
+form button{width:100%;padding:.75rem;background:var(--primary);color:var(--white);border:none;border-radius:40px;font-weight:600;cursor:pointer;}
+form button:hover{background:var(--accent);color:var(--dark);}
+footer{background:var(--dark);color:var(--white);text-align:center;padding:1.2rem 0;font-size:.95rem;}
+
+.slide-brands {
+  position: absolute;
+  left: 30px;
+  bottom: 30px;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  z-index: 3;
+  background: none; /* ensure no background */
+}
+.slide-brands.right {
+  left: auto;
+  right: 30px;
+}
+.slide-brands img {
+  height: 64px;
+  width: auto;
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 50%;
+  background-color: transparent !important;
+  transition: transform 0.2s cubic-bezier(.4,2,.3,1), box-shadow 0.2s;
+}
+.slide-brands img:hover {
+  transform: scale(1.18);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  z-index: 10;
+}
+/* Add same effect for brands in About Us area */
+.about-wrap img.brand-logo,
+.about-wrap .brand-row img {
+  height: 128px; /* doubled from previous 64px */
+  width: auto;
+  background: none !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 50%;
+  background-color: transparent !important;
+  transition: transform 0.2s cubic-bezier(.4,2,.3,1), box-shadow 0.2s;
+}
+.about-wrap img.brand-logo:hover,
+.about-wrap .brand-row img:hover {
+  transform: scale(1.18);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  z-index: 10;
+}
+
+@media(max-width:900px){
+  .about-wrap,.contact-flex{grid-template-columns:1fr;}
+  .slide-caption{max-width:70%;right:15px;top:50px;}
+  .slide-caption h1{font-size:1.8rem;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="brand">
+      <img src="SECURAPLUS.PNG" alt="Securaplus Logo">
+      <span>Securaplus Safety Private Limited</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#products">Product Details</a>
+      <a href="#ppe">All about PPE</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Hero Swiper (Fade) ===== -->
+<section class="hero-swiper" id="home">
+  <div class="swiper">
+    <div class="swiper-wrapper">
+      <!-- Slide 1: brands bottom left -->
+      <div class="swiper-slide">
+        <img src="slide1.jpg" alt="">
+        <div class="slide-caption">
+          <h1>Complete PPE Solutions</h1>
+          <p>Quality equipment ensuring safety and reliability.</p>
+        </div>
+        <div class="slide-brands">
+          <img src="brand1.png" alt="Brand 1">
+          <img src="brand2.png" alt="Brand 2">
+          <img src="brand3.png" alt="Brand 3">
+          <img src="brand4.png" alt="Brand 4">
+          <img src="brand5.png" alt="Brand 5">
+          <img src="brand6.png" alt="Brand 6">
+        </div>
+      </div>
+      <!-- Slide 2: brands bottom right -->
+      <div class="swiper-slide">
+        <img src="slide2.jpg" alt="">
+        <div class="slide-caption">
+          <h1>Trusted Safety Partner</h1>
+          <p>Empowering industries to create safer workplaces.</p>
+        </div>
+        <div class="slide-brands right">
+          <img src="brand1.png" alt="Brand 1">
+          <img src="brand2.png" alt="Brand 2">
+          <img src="brand3.png" alt="Brand 3">
+          <img src="brand4.png" alt="Brand 4">
+          <img src="brand5.png" alt="Brand 5">
+          <img src="brand6.png" alt="Brand 6">
+        </div>
+      </div>
+      <!-- Slide 3: brands bottom left -->
+      <div class="swiper-slide">
+        <img src="slide3.jpg" alt="">
+        <div class="slide-caption">
+          <h1>Innovation & Quality</h1>
+          <p>International standards with cutting-edge protection.</p>
+        </div>
+        <div class="slide-brands">
+          <img src="brand1.png" alt="Brand 1">
+          <img src="brand2.png" alt="Brand 2">
+          <img src="brand3.png" alt="Brand 3">
+          <img src="brand4.png" alt="Brand 4">
+          <img src="brand5.png" alt="Brand 5">
+          <img src="brand6.png" alt="Brand 6">
+        </div>
+      </div>
+      <!-- Slide 4: brands bottom right -->
+      <div class="swiper-slide">
+        <img src="slide4.jpg" alt="">
+        <div class="slide-caption">
+          <h1>Safe In Our Care</h1>
+          <p>Protecting your workforce from head to toe.</p>
+        </div>
+        <div class="slide-brands right">
+          <img src="brand1.png" alt="Brand 1">
+          <img src="brand2.png" alt="Brand 2">
+          <img src="brand3.png" alt="Brand 3">
+          <img src="brand4.png" alt="Brand 4">
+          <img src="brand5.png" alt="Brand 5">
+          <img src="brand6.png" alt="Brand 6">
+        </div>
+      </div>
+      <!-- Slide 5: brands bottom left -->
+      <div class="swiper-slide">
+        <img src="slide5.jpg" alt="">
+        <div class="slide-caption">
+          <h1>Expanding Safety Horizons</h1>
+          <p>Discover our latest innovations for workplace protection.</p>
+        </div>
+        <div class="slide-brands">
+          <img src="brand1.png" alt="Brand 1">
+          <img src="brand2.png" alt="Brand 2">
+          <img src="brand3.png" alt="Brand 3">
+          <img src="brand4.png" alt="Brand 4">
+          <img src="brand5.png" alt="Brand 5">
+          <img src="brand6.png" alt="Brand 6">
+        </div>
+      </div>
+    </div>
+    <div class="swiper-pagination"></div>
+    <div class="swiper-button-prev"></div>
+    <div class="swiper-button-next"></div>
+  </div>
+</section>
+
+<!-- === About === -->
+<section id="about">
+  <div class="container">
+    <div class="section-title"><h2>About Us</h2><div class="underline"></div></div>
+    <div class="about-wrap">
+      <div>
+        <!-- Reduce image size by another 50% -->
+        <img src="safe in our care.png" alt="Safe In Our Care" style="max-width:80px;width:100%;margin-bottom:1.2rem;">
+        <p><strong>SECURAPLUS SAFETY PRIVATE LIMITED</strong> is committed to protecting the health and safety of workers across diverse industries by offering a comprehensive range of Personal Protective Equipment (PPE). Our unwavering focus on Quality, Innovation, and Compliance makes us a trusted partner in workplace safety.</p>
+        <p>We provide reliable solutions for:</p>
+        <ul>
+          <li>Head Protection</li>
+          <li>Eye &amp; Face Protection</li>
+          <li>Hearing Protection</li>
+          <li>Respiratory Protection</li>
+          <li>Body Protection</li>
+          <li>Hand Protection</li>
+          <li>Foot Protection</li>
+          <li>Specialized PPE Solutions</li>
+        </ul>
+        <p>Partnering with leading global manufacturers and adhering to international safety standards (CE, ANSI and/or ISI), we ensure our clients receive only the highest quality products.</p>
+        <p>Our established and registered brands include:<br>
+        <strong>Frontline®, Securaplus®, Chemtouch®, Safevu®, and GT®</strong> — Trusted brands in Safety, engineered for performance and durability.</p>
+        <p><strong>Retail Presence: Safeway Safety</strong><br>
+        To better serve industrial clients in and around Mahindra World City, our dedicated retail outlet, Safeway Safety, offers easy access to our full range of PPE. This outlet is strategically located to meet the urgent and ongoing safety needs of industries in the region.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:10px;">
+        <div class="brand-row" style="display:flex;gap:18px;">
+          <img src="brand1.png" alt="Brand 1" class="brand-logo">
+          <img src="brand2.png" alt="Brand 2" class="brand-logo">
+          <img src="brand3.png" alt="Brand 3" class="brand-logo">
+        </div>
+        <div class="brand-row" style="display:flex;gap:18px;">
+          <img src="brand4.png" alt="Brand 4" class="brand-logo">
+          <img src="brand5.png" alt="Brand 5" class="brand-logo">
+          <img src="brand6.png" alt="Brand 6" class="brand-logo">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === Products === -->
+<section id="products">
+  <div class="container">
+    <div class="section-title"><h2>Product Details</h2><div class="underline"></div></div>
+    <div class="products-grid">
+      <div class="product-card">
+        <a href="head-protection/head-protection.html" style="text-decoration:none;color:inherit;">
+          <h3>Head Protection</h3>
+        </a>
+        <p>Industrial helmets and accessories for maximum protection.</p>
+      </div>
+      <div class="product-card">
+        <a href="eye-face-protection/eye-face-protection.html" style="text-decoration:none;color:inherit;">
+          <h3>Eye &amp; Face Protection</h3>
+        </a>
+        <p>Safety glasses, goggles, and face shields to safeguard against hazards.</p>
+      </div>
+      <div class="product-card">
+        <a href="respiratory-protection/respiratory-protection.html" style="text-decoration:none;color:inherit;">
+          <h3>Respiratory Protection</h3>
+        </a>
+        <p>Masks, respirators, and breathing apparatus to guard against airborne contaminants.</p>
+      </div>
+      <div class="product-card">
+        <a href="hearing-protection/hearing-protection.html" style="text-decoration:none;color:inherit;">
+          <h3>Hearing Protection</h3>
+        </a>
+        <p>Ear plugs and muffs designed for high-noise environments.</p>
+      </div>
+      <div class="product-card">
+        <a href="body-protection/body-protection.html" style="text-decoration:none;color:inherit;">
+          <h3>Body Protection</h3>
+        </a>
+        <p>Coveralls, vests, and suits for chemical and thermal hazards.</p>
+      </div>
+      <div class="product-card">
+        <a href="hand-protection/hand-protection.html" style="text-decoration:none;color:inherit;">
+          <h3>Hand Protection</h3>
+        </a>
+        <p>Gloves engineered to resist chemicals, cuts and heat.</p>
+      </div>
+      <div class="product-card">
+        <a href="foot-protection/foot-protection.html" style="text-decoration:none;color:inherit;">
+          <h3>Foot Protection</h3>
+        </a>
+        <p>Safety footwear to prevent slips and impacts.</p>
+      </div>
+      <div class="product-card">
+        <a href="miscellaneous/miscellaneous.html" style="text-decoration:none;color:inherit;">
+          <h3>Miscellaneous</h3>
+        </a>
+        <p>Adhesive tapes and other essential safety accessories.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === PPE === -->
+<section id="ppe">
+  <div class="container">
+    <div class="section-title"><h2>All About PPE</h2><div class="underline"></div></div>
+    <h3>What is PPE?</h3>
+    <p>
+      <strong>Personal Protective Equipment (PPE)</strong> refers to specialized clothing or equipment designed to protect individuals from hazards that could result in injury or infection. PPE includes protection for the:
+      <ul>
+        <li>Head</li>
+        <li>Eyes and face</li>
+        <li>Hearing</li>
+        <li>Hands</li>
+        <li>Respiratory system</li>
+        <li>Body</li>
+        <li>Feet</li>
+      </ul>
+      PPE serves as the last line of defense when engineering and administrative controls are not sufficient to eliminate or reduce workplace risks. It plays a critical role in safeguarding individuals from chemical, biological, and physical hazards.
+    </p>
+    <h3>What is PPE Safety?</h3>
+    <p>
+      PPE Safety is the practice of creating and maintaining a safe working environment through the effective selection, use, and maintenance of Personal Protective Equipment.<br>
+      This is especially vital across a wide range of industries—from manufacturing and construction to healthcare and specialized fields like laboratory research and death care services.<br>
+      Proper PPE usage, when combined with risk assessments, regular inspections, and safety protocols, is essential in preventing accidents, injuries, and long-term health issues.
+    </p>
+    <h3>Why is PPE Important?</h3>
+    <p>
+      According to the Hierarchy of Controls by the National Institute for Occupational Safety and Health (NIOSH), PPE is considered the final level of protection in managing workplace hazards. While it should be used in conjunction with other safety controls, PPE provides several key benefits:
+      <ul>
+        <li>Prevents unnecessary injuries on the job</li>
+        <li>Protects workers from chemical exposure</li>
+        <li>Reduces the spread of infectious diseases (e.g., COVID-19)</li>
+        <li>Ensures regulatory compliance (e.g., PPE at Work Regulations 1992, extended to limb workers)</li>
+        <li>Boosts employee morale, productivity, and efficiency</li>
+      </ul>
+    </p>
+    <h3>The Basic Types of PPE</h3>
+    <ol>
+      <li>
+        <strong>Head Protection</strong><br>
+        <em>Examples:</em> Hard hats, bump caps<br>
+        <em>Purpose:</em> Protect against falling objects, impact, and penetration injuries.
+      </li>
+      <li>
+        <strong>Eye and Face Protection</strong><br>
+        <em>Examples:</em> Safety goggles, face shields<br>
+        <em>Purpose:</em> Prevent injuries from chemical splashes, flying debris, and intense light or radiation.
+      </li>
+      <li>
+        <strong>Hearing Protection</strong><br>
+        <em>Examples:</em> Earplugs, earmuffs<br>
+        <em>Purpose:</em> Safeguard against hearing loss caused by excessive noise levels.
+      </li>
+      <li>
+        <strong>Respiratory Protection</strong><br>
+        <em>Examples:</em> N95 masks, respirators, gas masks, SCBA (Self-Contained Breathing Apparatus)<br>
+        <em>Purpose:</em> Protect from inhalation of hazardous gases, dust, fumes, and pathogens.
+      </li>
+      <li>
+        <strong>Body Protection</strong><br>
+        <em>Examples:</em> Safety vests, coveralls, chemical suits<br>
+        <em>Purpose:</em> Shield against extreme temperatures, sparks, flames, toxic substances, and radiation.
+      </li>
+      <li>
+        <strong>Hand Protection</strong><br>
+        <em>Examples:</em> Cut-resistant gloves, chemical-resistant gloves, heat-resistant gloves<br>
+        <em>Purpose:</em> Protect against cuts, burns, chemical exposure, and abrasions.
+      </li>
+      <li>
+        <strong>Foot Protection</strong><br>
+        <em>Examples:</em> Safety boots, steel-toe shoes, anti-slip soles<br>
+        <em>Purpose:</em> Prevent injuries from falling objects, electrical hazards, hot surfaces, and slippery conditions.
+      </li>
+    </ol>
+    <h3>Best Practices for PPE Use</h3>
+    <ul>
+      <li>Conduct a thorough hazard assessment before selecting PPE.</li>
+      <li>Ensure PPE fits properly and is appropriate for the task.</li>
+      <li>Train employees on correct use, limitations, and care of PPE.</li>
+      <li>Regularly inspect and maintain PPE to ensure effectiveness.</li>
+      <li>Replace damaged or expired equipment immediately.</li>
+      <li>Encourage a safety-first culture in the workplace.</li>
+    </ul>
+    <h3>Final Thought:</h3>
+    <p>
+      While PPE should never be the only safety measure, it remains an essential component of a comprehensive workplace safety strategy. By using the right PPE and following best practices, businesses can significantly reduce risk and promote a healthier, safer work environment.
+    </p>
+  </div>
+</section>
+
+<!-- === Contact === -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title"><h2>Contact</h2><div class="underline"></div></div>
+    <div class="contact-flex">
+      <div class="contact-info">
+        <strong>Address</strong>
+        Securaplus Safety Pvt. Ltd. | Ground Floor, 1, Blossom Avenue | Mahindra World City | Chengalpattu | Tamil Nadu | India 603002
+        <strong>Phone</strong>
+        +91 9497715441
+        <strong>Email</strong>
+        admin@securaplussafety.in<br>binu@securaplussafety.in
+      </div>
+      <form id="contact-form">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" rows="4" placeholder="Message" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Securaplus Safety Pvt Ltd. All rights reserved.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  const swiper = new Swiper('.swiper', {
+    loop: true,
+    speed: 1200, // slightly slower transitions
+    effect: 'fade',
+    fadeEffect: { crossFade: true },
+    autoplay: {
+      delay: 3000, // 3 seconds per slide
+      disableOnInteraction: false
+    },
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true
+    },
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev'
+    }
+  });
+</script>
+
+</body>
+</html>
